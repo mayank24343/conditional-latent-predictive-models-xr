@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="B.Tech project report: Conditional Latent Predictive Models for XR Rendering.">
+<title>Conditional Latent Predictive Models for XR Rendering — Mayank Yadav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f4;--paper:#fff;--ink:#20231f;--muted:#70766e;--line:#e5e7e1;--accent:#315c4b;--soft:#edf2ed;--shadow:0 12px 40px rgba(26,38,29,.06)}
+[data-theme="dark"]{--bg:#141815;--paper:#1d2420;--ink:#e8eee8;--muted:#a4afa6;--line:#303b33;--accent:#9bc7ad;--soft:#26342b;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'DM Sans',sans-serif}a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topinner{max-width:1440px;margin:auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:700 13px 'DM Mono',monospace;letter-spacing:.02em}.actions{display:flex;gap:8px}button,.pill{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:999px;font:600 12px 'DM Sans';cursor:pointer;text-decoration:none}
+.progress{height:2px;background:var(--accent);width:0;position:absolute;bottom:-1px;left:0}.layout{max-width:1440px;margin:0 auto;padding:48px 28px;display:grid;grid-template-columns:230px minmax(0,850px);gap:64px;justify-content:center}aside{position:sticky;top:76px;height:calc(100vh - 100px);overflow:auto;padding:10px 0 30px}.side-label{font:500 10px 'DM Mono';letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}#toc a{display:block;text-decoration:none;color:var(--muted);font-size:12px;line-height:1.45;padding:6px 10px;border-left:1px solid var(--line)}#toc a.sub{padding-left:22px;font-size:11px}#toc a.active{color:var(--accent);border-left:2px solid var(--accent);font-weight:700}
+main{min-width:0}.hero{padding:34px 0 46px;border-bottom:1px solid var(--line);margin-bottom:42px}.eyebrow{font:500 11px 'DM Mono';color:var(--accent);letter-spacing:.12em;text-transform:uppercase}h1.hero-title{font:800 clamp(36px,5vw,62px)/1.08 'Manrope';letter-spacing:-.055em;max-width:850px;margin:18px 0}.subtitle{color:var(--muted);font-size:15px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.meta span{background:var(--soft);padding:6px 10px;border-radius:5px;font:11px 'DM Mono';color:var(--accent)}.hero-note{margin-top:28px;border-left:3px solid var(--accent);padding:12px 18px;background:var(--soft);font-size:14px;max-width:760px}
+.report{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,4vw,58px);box-shadow:var(--shadow)}.report h1{font:800 30px/1.2 'Manrope';letter-spacing:-.035em;margin:2.5em 0 1em;padding-top:1em;border-top:1px solid var(--line)}.report h1:first-of-type{margin-top:0;border-top:0}.report h2{font:700 21px/1.3 'Manrope';letter-spacing:-.02em;margin:2.1em 0 .7em}.report h3{font:700 16px 'Manrope';margin:1.8em 0 .6em}.report p,.report li{color:var(--ink);font-size:14px}.report p{margin:.8em 0}.report li{margin:.45em 0}.report table{border-collapse:collapse;width:100%;font-size:12px;display:block;overflow-x:auto;margin:22px 0}.report th,.report td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}.report th{background:var(--soft)}.report blockquote{border-left:3px solid var(--accent);padding:8px 18px;color:var(--muted)}.report pre,.report code{font-family:'DM Mono',monospace;font-size:.88em}.report code{background:var(--soft);padding:2px 4px;border-radius:3px}.report pre{overflow:auto;background:var(--soft);padding:16px;border-radius:8px}.report .report-image{display:block;max-width:100%;height:auto;margin:24px auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}.report figure{margin:28px 0;text-align:center}.report figcaption{font-size:12px;color:var(--muted)}.report .center{text-align:center;margin:28px 0}.report .math.display{overflow-x:auto;padding:12px 0}
+.footer{color:var(--muted);font-size:12px;text-align:center;padding:30px}dialog{border:0;border-radius:12px;padding:10px;background:var(--paper);max-width:min(94vw,1200px);box-shadow:0 20px 80px #0005}dialog img{display:block;max-width:88vw;max-height:82vh}dialog::backdrop{background:#0b100dcc}.close-lightbox{display:block;margin:6px auto}
+@media(max-width:900px){.layout{display:block;padding:26px 16px}aside{position:relative;top:auto;height:auto;max-height:180px;margin-bottom:24px;border-bottom:1px solid var(--line)}#toc{display:flex;overflow:auto;gap:4px;padding-bottom:12px}#toc a,#toc a.sub{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 10px}#toc a.active{border-color:var(--accent)}.topinner{padding:10px 16px}.brand{font-size:11px}.report{padding:22px 18px}}
+@media print{.topbar,aside,.hero-note{display:none!important}.layout{display:block;padding:0}body{background:white}.report{border:0;box-shadow:none;padding:0}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body><header class="topbar"><div class="topinner"><div class="brand">BTP / MONSOON 2026&nbsp;&nbsp;·&nbsp;&nbsp;IIIT-DELHI</div><div class="actions"><a class="pill" href="assets/BTP_Report_Monsoon26.pdf" id="pdfLink" style="display:none">PDF report</a><button id="themeBtn" aria-label="Toggle theme">◐ Theme</button><button onclick="window.print()">Print</button></div></div><div class="progress" id="progress"></div></header>
+<div class="layout"><aside><div class="side-label">On this page</div><nav id="toc"></nav></aside><main><section class="hero"><div class="eyebrow">Bachelor of Technology Project · Research</div><h1 class="hero-title">Conditional Latent Predictive Models for XR Rendering</h1><div class="subtitle">A modular latent predictive framework for video frame extrapolation</div><div class="meta"><span>Mayank Yadav</span><span>2024343</span><span>Advisor: Prof. A. V. Subramanyam</span><span>November 25, 2026</span></div><div class="hero-note">This website is an interactive companion to the B.Tech. project report. It preserves the report's technical content and adds navigable sections, responsive figures, and image enlargement.</div></section><article class="report">
+
+<div class="center">
+<p><strong><span>Conditional Latent Predictive Models for XR
+Rendering</span></strong></p>
+<p><span><span>Student Name: Mayank Yadav</span></span><br/>
+<span><span>Roll Number: 2024343</span></span><br/>
+</p>
+<p><span>BTP report submitted in partial fulfillment of the
+requirements<br/>
+for the Degree of B.Tech. in Computer Science &amp;
+Engineering</span></p>
+<p>on <span>November 25 2026</span><br/>
+</p>
+<p><strong>BTP Track</strong>: Research<br/>
+<br/>
+<span><strong>BTP Advisor</strong><br/>
+Professor A V Subramanyam<br/>
+</span></p>
+<p><span>Indraprastha Institute of Information Technology<br/>
+New Delhi</span></p>
+</div>
+
+
+<div class="center">
+<p><strong>Student’s Declaration</strong><span id="section:declaration" label="section:declaration"></span></p>
+</div>
+
+
+<p>I hereby declare that the work presented in the report entitled
+<strong>Conditional Latent Predictive Models for XR Rendering</strong>
+submitted by me for the partial fulfillment of the requirements for the
+degree of <em>Bachelor of Technology</em> in <em>Computer Science &amp;
+Engineering</em> at Indraprastha Institute of Information Technology,
+Delhi, is an authentic record of my work carried out under guidance of
+<strong>Professor A V Subramanyam</strong>. Due acknowledgements have
+been given in the report to all material used. This work has not been
+submitted anywhere else for the reward of any other degree.<br/>
+</p>
+
+
+<p><strong>..............................</strong> <strong>Place &amp;
+Date: Delhi, November 25 2026</strong><br/>
+<strong>Mayank Yadav</strong></p>
+
+
+<div class="center">
+<p><strong>Certificate</strong> <span id="section:certificate" label="section:certificate"></span></p>
+</div>
+
+
+<p>This is to certify that the above statement made by the candidate is
+correct to the best of my knowledge.<br/>
+</p>
+
+
+<p><strong>..............................</strong> <strong>Place &amp;
+Date: Delhi, November 25 2026</strong><br/>
+<strong>Professor A V Subramanyam</strong><br/>
+</p>
+
+
+<h2 class="unnumbered" id="section:acknowledgments">Acknowledgments</h2>
+
+
+<p>I would like to express my sincere gratitude to my advisor, Professor
+A V Subramanyam for his continuous guidance, critical feedback, and
+support throughout this BTP. I thank him and Ph.D. students Himanshu
+Singh and Ayaan Haider for formulating the research question I got the
+opportunity to explore.</p>
+
+
+<p>I also thank the IIIT-Delhi for provisioning and maintaining access
+to the institute GPU server, which made training and evaluation of the
+video diffusion models and vision transformers possible.</p>
+
+
+<p>Finally, I am grateful to my friends and family for their
+encouragement and support over the semester.</p>
+
+
+<h2 class="unnumbered" id="work-distribution">Work Distribution</h2>
+
+
+<p>This B.Tech. Project was carried out individually over the Monsoon
+2026 semester (August–November 2026). Table <a data-reference="tab:work_dist" data-reference-type="ref" href="#tab:work_dist">[tab:work_dist]</a> summarises the
+breakdown of research, implementation, experimentation, and
+documentation milestones across the semester.</p>
+
+
+<div class="tabular">
+<p><span>p<span>3.0cm</span> p<span>10.5cm</span></span>
+<strong>Timeline</strong> &amp; <strong>Work Done</strong><br/>
+<strong>August 2026</strong> &amp; Literature review of flow matching,
+V-JEPA 2, V-JEPA 2-AC, and FramePack; problem scoping with advisor;
+initial V-JEPA 2 encoder and block-causal predictor prototyping on
+Kaggle (T4 GPU) with UCF-101.<br/>
+<strong>September 2026</strong>&amp; Migration to IIIT-Delhi GPU server
+(V100); training of First Prototype (512-D ViT predictor and MLP bridge
+for SD3 VAE); training-free SD3 img2img inference sweeps and
+conditioning probes.<br/>
+<strong>October 2026</strong>&amp; Retraining and loss comparison
+16-metric FramePack/VBench evaluation across 5-second rollouts (VAE, SD3
+img2img, SD3+ControlNet); diagnosis of static prediction collapse;
+design of Second Prototype.<br/>
+<strong>Early-Mid Nov 2026</strong> &amp; Implementation and training of
+Second Prototype: residual predictor, progressive rollout curriculum,
+velocity loss, Wan VAE bridge, and LoRA-adapted Wan2.1-T2V-1.3B DiT;
+32-frame rollout evaluation identifying predictor drift and stride-2
+limitations.<br/>
+<strong>Late Nov 2026</strong> &amp; Implementation and training of
+Third Prototype: asymmetric stride-5/gap-5 sampling, 1024-D predictor,
+6-layer ViT bridge, and Bridge-to-Target Flow (<span class="math inline">\(\sigma = 0.2\)</span>); causal conditioning
+ablations, motion isolation, and V-JEPA 2 token-space perturbation
+experiments; compilation of final BTP report.<br/>
+</p>
+</div>
+
+
+<h1 id="chapter:introduction">Introduction</h1>
+
+
+<h2 id="motivation-research-question.">Motivation &amp; Research
+Question.</h2>
+
+
+<p>Emerging XR systems require synthesising a novel view conditioned on
+camera motion, extrapolating future frames, increasing spatial
+resolution, among other image or video processing operations. These
+capabilities enhance the viewing experience, as content can be rendered
+from varied angles without actually investing in an expensive dense
+camera setup. Additionally, it can be used to analyse the videos and
+develop better strategies for tasks such as sports analysis and robot
+planning.</p>
+
+
+<p>However, these capabilities are commonly developed as separate
+task-specific models, even though each task can be expressed as
+predicting a desired visual state from an observed state and a compact
+transformation condition. Maintaining multiple independent models
+increases memory and training cost. We explore the possibility of a
+modular pipeline to predict, in latent space, desired world states based
+on conditions and previous world states, and then recovering pixel level
+details.</p>
+
+
+<h2 id="problem-formulation.">Problem Formulation.</h2>
+
+
+<p>We propose a latent predictive framework for a broad family of XR
+rendering and enhancement tasks. Given an input image or video context
+x, and a task-specific condition c, the objective is to generate the
+corresponding target image y. For novel-view synthesis, c denotes
+relative camera motion; for frame extrapolation, it denotes a future
+time offset. Instead of directly predicting pixels, the proposed model
+first predicts the target representation in the feature space, maps this
+representation to the latent space of a generative renderer via a
+learnable bridge, and then uses a conditional latent generative renderer
+to recover the final pixel-level details. The same backbone is retained
+across tasks, with only compact task and condition embeddings
+changing.</p>
+
+
+<h2 id="semester-scope.">Semester Scope.</h2>
+
+
+<p>For Monsoon 2026 semester, we focus on frame extrapolation using the
+suggested pipeline.</p>
+
+
+<h1 id="chapter:litreview">Literature Review</h1>
+
+
+<h2 id="latent-world-models-self-supervised-visual-representation.">Latent
+World Models &amp; Self-Supervised Visual Representation.</h2>
+
+
+<p>Recent visual learning methods increasingly operate in learned
+representation spaces rather than directly predicting every output
+pixel. Self-distilled vision foundation models such as DINOv3 <span class="citation" data-cites="dinov3"></span> and joint-embedding
+predictive architectures provide alternative backbones for obtaining
+transferable spatial representations. Among these, V-JEPA 2 <span class="citation" data-cites="vjepa2"></span> learns predictive
+representations from large-scale video, while V-JEPA 2-AC <span class="citation" data-cites="vjepa2"></span> conditions future
+representation prediction on observations and actions.
+LeWorldModel <span class="citation" data-cites="leworldmodel"></span>
+further demonstrates end-to-end next-embedding prediction with latent
+regularisation. These developments motivate our use of a predictive
+latent backbone, while the proposed framework remains compatible with
+other pretrained image or video encoders.</p>
+
+
+<p>Generative models complement predictive representations by recovering
+realistic pixel-level appearance. Recent generative super-resolution
+methods such as VOSR <span class="citation" data-cites="vosr"></span>
+exploit pretrained visual representations to guide high-fidelity image
+reconstruction. At the same time, FramePack <span class="citation" data-cites="framepack"></span> develops next-frame prediction with
+diffusion models and explicitly addresses long-horizon drift. For
+view-conditioned generation, Stable Virtual Camera <span class="citation" data-cites="seva"></span> demonstrates a generalist
+diffusion model for consistent novel-view synthesis across different
+input-view and camera configurations. Recent unified approaches further
+reduce the need for task-specific models: Many-for-Many <span class="citation" data-cites="manyformany"></span> jointly handles
+multiple image and video generation and manipulation tasks, whereas
+RestoreVAR <span class="citation" data-cites="restorevar"></span>
+addresses all-in-one image restoration using an efficient generative
+latent model. These works motivate our formulation of a common
+conditional latent renderer capable of supporting geometric, temporal,
+and enhancement transformations.</p>
+
+
+<h1 id="chapter:arch">Proposed Approach</h1>
+
+
+<p>Let a training sample be <span class="math inline">\((x, y,
+c)\)</span>, where <span class="math inline">\(x\)</span> is the
+observed image or video context, <span class="math inline">\(y\)</span>
+is the desired target image, and <span class="math inline">\(c\)</span>
+specifies the transformation corresponding to the task. Figure <a data-reference="fig:framework" data-reference-type="ref" href="#fig:framework">3.1</a> shows the proposed
+architecture.</p>
+
+
+<figure id="fig:framework">
+<figcaption>Latent predictive framework. A V-JEPA 2-AC-style predictor
+predicts the representation of the desired target under a task-specific
+transformation. A shared paired bridge maps the predicted representation
+to the generative autoencoder latent space, and a conditional latent
+generative renderer restores task-dependent pixel details.</figcaption>
+</figure>
+
+
+<h2 id="prediction-of-task-conditioned-representation">Prediction of
+Task-conditioned Representation</h2>
+
+
+<p>Let <span class="math inline">\(\mathcal{E}\)</span> denote a frozen
+pretrained visual encoder. In our experiments, we use V-JEPA 2 <span class="citation" data-cites="vjepa2"></span>, although the formulation
+is compatible with other image or video encoders. The encoder provides
+paired representations <span class="math display">\[h_x =
+\mathcal{E}(x), \qquad h_y = \mathcal{E}(y).
+    \label{eq:enc}\]</span> A predictor inspired by the world model
+V-JEPA 2-AC estimates the target token grid <span class="math inline">\(\hat{h}_y = P_\theta(h_x, c)\)</span>. The
+condition is encoded using a small task-specific encoding; however, we
+study whether the predictor may be task-specific or shared. For
+novel-view synthesis, <span class="math inline">\(c\)</span> specifies
+the relative camera pose; for frame extrapolation, it specifies the
+future time offset. The predictor is trained to minimize the discrepancy
+between <span class="math inline">\(\hat{h}_y\)</span> and the target
+representation <span class="math inline">\(h_y\)</span>, i.e., <span class="math inline">\(\mathcal{L}_{\text{pred}} = \mathrm{dist}(h_y,
+\hat{h}_y)\)</span>. For frame extrapolation and camera trajectories,
+rollout length is increased progressively from one-step prediction to
+short multi-step sequences, reducing the train–inference mismatch
+without requiring long-horizon autoregression from the beginning.</p>
+
+
+<h2 id="paired-bridge">Paired Bridge</h2>
+
+
+<p>The predictive representation and the generative autoencoder latent
+encode complementary properties of the same target image. We investigate
+whether an explicit lightweight bridge provides a more effective
+interface than directly conditioning the generative renderer on
+predictive features. The target <span class="math inline">\(y\)</span>
+is also encoded using the frozen VAE associated with the latent
+generative renderer: <span class="math display">\[z_y =
+\mathcal{E}_{\text{VAE}}(y).
+    \label{eq:vae}\]</span> Given the paired representations <span class="math inline">\((h_y, z_y)\)</span>, the bridge estimates: <span class="math display">\[\tilde{z}_y = M_\phi(\hat{h}_y), \qquad
+    \mathcal{L}_{\text{map}} = \|M_\phi(h_y) - z_y\|_1 + \lambda_p
+\|M_\phi(\hat{h}_y) - z_y\|_1.
+    \label{eq:bridge}\]</span> The first term learns a clean
+cross-latent translation; the second makes the bridge robust to
+prediction errors. Because all target images are represented using the
+same visual encoder and generative autoencoder, a shared bridge provides
+a potential common interface. However, whether this mapping transfers
+across geometric or temporal tasks remains to be investigated. We
+compare a shared bridge against direct renderer conditioning,
+adapter-based bridges, and task-specific bridges.</p>
+
+
+<h2 id="conditional-latent-generative-rendering">Conditional Latent
+Generative Rendering</h2>
+
+
+<p>The mapped latent specifies the target structure but may not retain
+all high-frequency appearance or task-specific details. We therefore
+train a conditional latent generative model that refines the mapped
+representation in the latent space of the pretrained autoencoder. A
+conditional latent generative renderer produces <span class="math display">\[\hat{z}_y = G_\psi(\tilde{z}_y, z_x, c), \qquad
+\hat{y} = \mathcal{D}_{\text{VAE}}(\hat{z}_y).
+    \label{eq:rend}\]</span> The renderer may be instantiated using a
+diffusion noise-prediction objective, a flow-matching velocity
+objective, or a rectified-flow formulation. Let this loss be <span class="math inline">\(\mathcal{L}_{\text{gen}}\)</span>. The overall
+objective is <span class="math display">\[\mathcal{L} =
+\mathcal{L}_{\text{pred}} + \lambda_m \mathcal{L}_{\text{map}} +
+\lambda_g \mathcal{L}_{\text{gen}}.
+    \label{eq:total}\]</span></p>
+
+
+<h2 id="generalised-training-algorithm-for-the-predictive-framework">Generalised
+Training Algorithm for the Predictive Framework</h2>
+
+
+<div class="algorithm">
+<div class="algorithmic">
+<p>Sample task and paired data <span class="math inline">\((x, y,
+c)\)</span>; extract <span class="math inline">\(h_x, h_y, z_x\)</span>,
+and <span class="math inline">\(z_y\)</span> using frozen encoders.
+Train <span class="math inline">\(\hat{h}_y = P_\theta(h_x, c)\)</span>
+using predictive supervision. Train <span class="math inline">\(M_\phi(\cdot) \to z_y\)</span> to establish the
+target representation to generative latent mapping. Adapt the bridge
+using <span class="math inline">\(M_\phi(\hat{h}_y) \to z_y\)</span> and
+progressively introduce multi-step rollout samples. Train <span class="math inline">\(G_\psi\)</span> to recover <span class="math inline">\(\hat{z}_y\)</span> conditioned on <span class="math inline">\(\tilde{z}_y = M_\phi(\hat{h}_y)\)</span>, <span class="math inline">\(z_x\)</span>, and the task specification <span class="math inline">\(c\)</span>. Jointly fine-tune <span class="math inline">\((P_\theta, M_\phi, G_\psi)\)</span> using <span class="math inline">\(\mathcal{L}_{\text{pred}} + \lambda_m
+\mathcal{L}_{\text{map}} + \lambda_g
+\mathcal{L}_{\text{gen}}\)</span>.</p>
+</div>
+</div>
+
+
+<h1 id="work-done">Work Done</h1>
+
+
+<h2 id="initial-prototype-design">Initial Prototype Design</h2>
+
+
+<h3 id="models">Models</h3>
+
+
+<p>The initial prototype architecture is shown in Figure <a data-reference="fig:phase1" data-reference-type="ref" href="#fig:phase1">4.1</a>.</p>
+
+
+<ol>
+<li><p><strong>Predictor</strong> The predictor is a ViT like V-JEPA 2
+AC <span class="citation" data-cites="vjepa2"></span> predictor with 3D
+RoPE and Block Causal Attention. There are 12 hidden layers. Each
+attention head has a dimension of 64. The embedding dimension is 512
+(linearly projected from V-JEPA 2 tokens of dimension 1024).<br/>
+Unlike V-JEPA 2 AC, the predictor is not action conditioned, and is
+expected to infer temporal relationships using to 3D RoPE and Block
+Causal Attention.</p></li>
+<li><p><strong>Bridge</strong> The bridge is an MLP.</p></li>
+<li><p><strong>Renderer</strong> Training free methods are used to
+generate the final predicted image instead of a trained latent
+generator.<br/>
+We explore:</p>
+<ol>
+<li><p>direct decoding with the SD3 <span class="citation" data-cites="sd3"></span> VAE Decoder</p></li>
+<li><p>SD3 img2img pipeline with denoising steps</p></li>
+<li><p>SD3 img2img pipeline with denoising steps and ControlNet</p></li>
+</ol></li>
+</ol>
+
+
+<h3 id="dataset">Dataset</h3>
+
+
+<p>Initial prototyping was done using UCF-101 dataset <span class="citation" data-cites="ucf101"></span>. The dataset was not
+filtered.</p>
+
+
+<h3 id="preprocessing">Preprocessing</h3>
+
+
+<p>Frames were resized to a resolution of <span class="math inline">\(256 \times 256\)</span>. This produced <span class="math inline">\(16 \times 16\)</span> V-JEPA 2 Encoder token grids
+and <span class="math inline">\(32 \times 32\)</span> VAE latent
+grid.</p>
+
+
+<h3 id="frame-sampling">Frame Sampling</h3>
+
+
+<p>12 frames were sampled per video with a stride of 2. For an input of
+8 frames, the predictor predicts the next 4. To predict the <span class="math inline">\(i^{\text{th}}\)</span> frame, the predictor has
+access up to the <span class="math inline">\(i-1^{\text{th}}\)</span>
+frame.</p>
+
+
+<h3 id="loss">Loss</h3>
+
+
+<p>The loss for the predictor is computed like V-JEPA 2 AC, as in
+Equation <a data-reference="eq:p1_loss" data-reference-type="eqref" href="#eq:p1_loss">[eq:p1_loss]</a>.<span class="math display">\[\mathcal{L}_{\text{pred}} =
+\mathcal{L}_{\text{teacher forcing}} + \lambda
+\mathcal{L}_{\text{rollout}} \label{eq:p1_loss}\]</span> Loss is
+measured as the L1 distance between ground truth and predicted token
+grids. It is averaged for every predicted frame. We use <span class="math inline">\(\lambda = 1\)</span>.<br/>
+For teacher forcing loss, the predictor has access to all ground truth
+frames before the generated frame.<br/>
+For rollout loss (fixed rollout of 4), the predictor has access to
+ground truth frames for the input of 8 frames, and the remaining are the
+frames generated by the predictor.<br/>
+The loss for the bridge is measured as in Equation <a data-reference="eq:bridge" data-reference-type="eqref" href="#eq:bridge">[eq:bridge]</a>.<br/>
+<br/>
+</p>
+
+
+<figure id="fig:phase1">
+<figcaption>Initial Prototype Architecture</figcaption>
+</figure>
+
+
+<h2 id="evaluating-the-initial-prototype">Evaluating the Initial
+Prototype</h2>
+
+
+<h3 id="v-jepa-2-token-space-evaluation">V-JEPA 2 Token Space
+Evaluation</h3>
+
+
+<p>We evaluated the initial prototype on L1 loss and cosine similarity
+in V-JEPA 2 Encoder token space (Table <a data-reference="tab:p1_token" data-reference-type="ref" href="#tab:p1_token">4.1</a>). We
+compared the predictor with copying last frame token grids and an all
+zero token grid.</p>
+
+
+<div id="tab:p1_token">
+<table>
+<caption>Token-space evaluation on 48 UCF-101 clips across horizons
+<span class="math inline">\(t+1\)</span> to <span class="math inline">\(t+4\)</span>.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Model / Baseline</th>
+<th style="text-align: center;"><span class="math inline">\(t+1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(t+2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(t+3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(t+4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(L_1\)</span>
+loss <span class="math inline">\(\downarrow\)</span></td>
+<td style="text-align: left;"><code>zero</code></td>
+<td style="text-align: center;">1.948</td>
+<td style="text-align: center;">1.950</td>
+<td style="text-align: center;">1.951</td>
+<td style="text-align: center;">1.949</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(L_1\)</span>
+loss <span class="math inline">\(\downarrow\)</span></td>
+<td style="text-align: left;"><code>copy last</code></td>
+<td style="text-align: center;"><strong>1.390</strong></td>
+<td style="text-align: center;">1.559</td>
+<td style="text-align: center;">1.647</td>
+<td style="text-align: center;">1.712</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(L_1\)</span>
+loss <span class="math inline">\(\downarrow\)</span></td>
+<td style="text-align: left;"><code>predictor</code></td>
+<td style="text-align: center;">1.422</td>
+<td style="text-align: center;"><strong>1.464</strong></td>
+<td style="text-align: center;"><strong>1.486</strong></td>
+<td style="text-align: center;"><strong>1.503</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cosine <span class="math inline">\(\uparrow\)</span></td>
+<td style="text-align: left;"><code>copy last</code></td>
+<td style="text-align: center;">0.736</td>
+<td style="text-align: center;">0.685</td>
+<td style="text-align: center;">0.657</td>
+<td style="text-align: center;">0.635</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cosine <span class="math inline">\(\uparrow\)</span></td>
+<td style="text-align: left;"><code>predictor</code></td>
+<td style="text-align: center;"><strong>0.745</strong></td>
+<td style="text-align: center;"><strong>0.725</strong></td>
+<td style="text-align: center;"><strong>0.714</strong></td>
+<td style="text-align: center;"><strong>0.705</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<p>The predictor outperformed copy last and zero on both metrics at
+horizons <span class="math inline">\(t+2, t+3\)</span> and <span class="math inline">\(t+4\)</span>. It outperformed copy last on cosine
+similarity at horizon <span class="math inline">\(t+1\)</span>, but did
+not have the minimum <span class="math inline">\(L1\)</span> loss.<br/>
+It was notable that the predictor did not outperform copying the last
+seen frame by a large margin.</p>
+
+
+<h3 id="final-image-evaluation">Final Image Evaluation</h3>
+
+
+<p>We also evaluated the quality of generated frames on aesthetic,
+clarity, dynamic and motion as in FramePack <span class="citation" data-cites="framepack"></span> (which evaluated according to
+VBench <span class="citation" data-cites="vbench"></span>). We also
+evaluated on PSNR and SSIM (Table <a data-reference="tab:p1_decoders" data-reference-type="ref" href="#tab:p1_decoders">4.2</a>).</p>
+
+
+<div id="tab:p1_decoders">
+<table>
+<caption>Phase 1 decoder comparison on UCF-101. “Ceiling” denotes
+<code>real </code><span class="math inline">\(\to\)</span><code> bridge </code><span class="math inline">\(\to\)</span><code> decode</code> without the
+predictor.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: center;">PSNR <span class="math inline">\(\uparrow\)</span></th>
+<th style="text-align: center;">SSIM <span class="math inline">\(\uparrow\)</span></th>
+<th style="text-align: center;">Aesthetic <span class="math inline">\(\uparrow\)</span></th>
+<th style="text-align: center;">Clarity <span class="math inline">\(\uparrow\)</span></th>
+<th style="text-align: center;">Dynamic <span class="math inline">\(\uparrow\)</span></th>
+<th style="text-align: center;">Motion <span class="math inline">\(\uparrow\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">GT Video (Baseline)</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.40</td>
+<td style="text-align: center;">0.42</td>
+<td style="text-align: center;">6.70</td>
+<td style="text-align: center;">0.980</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VAE (Ceiling)</td>
+<td style="text-align: center;">16.8</td>
+<td style="text-align: center;">0.45</td>
+<td style="text-align: center;">0.19</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">9.30</td>
+<td style="text-align: center;">0.946</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SD3 <code>img2img</code> (Ceiling)</td>
+<td style="text-align: center;">12.4</td>
+<td style="text-align: center;">0.27</td>
+<td style="text-align: center;">0.41</td>
+<td style="text-align: center;">0.46</td>
+<td style="text-align: center;">1.50</td>
+<td style="text-align: center;">0.940</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD3 + ControlNet (Ceiling)</td>
+<td style="text-align: center;">15.0</td>
+<td style="text-align: center;">0.31</td>
+<td style="text-align: center;">0.39</td>
+<td style="text-align: center;">0.47</td>
+<td style="text-align: center;">0.30</td>
+<td style="text-align: center;">0.975</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VAE</td>
+<td style="text-align: center;">13.4</td>
+<td style="text-align: center;">0.37</td>
+<td style="text-align: center;">0.19</td>
+<td style="text-align: center;">0.22</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.993</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SD3 <code>img2img</code></td>
+<td style="text-align: center;">11.0</td>
+<td style="text-align: center;">0.22</td>
+<td style="text-align: center;">0.40</td>
+<td style="text-align: center;">0.46</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.987</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SD3 + ControlNet</td>
+<td style="text-align: center;">13.7</td>
+<td style="text-align: center;">0.27</td>
+<td style="text-align: center;">0.39</td>
+<td style="text-align: center;">0.47</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.995</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<h3 id="inferences">Inferences</h3>
+
+
+<ol>
+<li><p><strong>Clarity &amp; aesthetic scores were determined entirely
+by the decoding mechanism used for the final image.</strong><br/>
+They were comparable for ground truth videos (0.40 aesthetic, 0.42
+clarity), SD3 img2img (0.40 aesthetic, 0.46 clarity) and SD3 img2img +
+ControlNet (0.39 aesthetic, 0.47 clarity), and the worst for pure SD3
+VAE decoding (0.19 aesthetic, 0.22 clarity).</p></li>
+<li><p><strong>Pipeline predicts static.</strong> A very high motion
+score (VAE 0.993, SD3 <code>img2img</code> 0.987, SD3 + ControlNet
+0.995) but a very low dynamic score (VAE 0.10, SD3 <code>img2img</code>
+0.20, SD3 + ControlNet 0.10) revealed that the pipeline was predicting
+static.<br/>
+</p></li>
+</ol>
+
+
+<h2 id="second-prototype">Second Prototype</h2>
+
+
+<h3 id="modifications-for-second-prototype">Modifications for Second
+Prototype</h3>
+
+
+<ol>
+<li><p><strong>Predictor</strong> The predictor now predicts residuals
+<span class="math inline">\(\hat{h}_t = h_{t-1} + \Delta
+\hat{h}_t\)</span>, so it never does worse than copying the last
+frame.<br/>
+We replaced fixed rollouts with a progressive 1 to 4 step rollout
+curriculum.<br/>
+We added an explicit temporal velocity loss to discourage static
+predictions, as <span class="math display">\[\mathcal{L}_{\text{vel}} =
+\| \Delta \hat{h_y} - \Delta h_y\|_1
+        \label{eq:vel_loss}\]</span> We also tested a token-space
+frame-difference CNN stem (<code>TokenDifferenceStem</code>) that feeds
+<span class="math inline">\([h_t, h_t - h_{t-1}]\)</span> into the
+predictor to explicitly expose inter-frame changes.</p></li>
+<li><p><strong>Latent Generator</strong> We replaced frozen SD3 with a
+trainable latent generator based on the Wan2.1-T2V-1.3B <span class="citation" data-cites="wan21"></span> backbone, adapted with 49.3M
+trainable parameters using PEFT LoRA <span class="citation" data-cites="lora"></span> (<span class="math inline">\(r = 32, \alpha =
+32\)</span>). The generator was trained with pure-noise Rectified Flow
+(<span class="math inline">\(z_\tau = (1-\tau)\epsilon + \tau
+z_y\)</span>, 15 Euler steps).<br/>
+To condition the DiT spatially, we replaced its 16-channel input
+patchify convolution with a zero-initialized 48-channel
+<code>patch_embedding</code> concatenating the noisy target <span class="math inline">\(z_\tau\)</span>, bridge prior <span class="math inline">\(\tilde{z}_y\)</span>, and past context latents
+<span class="math inline">\(z_x\)</span>.<br/>
+A zero-initialized cross-attention projector (<code>cond_proj</code>)
+was used to translate <span class="math inline">\(\hat{h}_y\)</span>
+(1024-D) into Wan DiT’s 4096-D cross-attention space, and replace its
+text encoder (Figure <a data-reference="fig:phase2" data-reference-type="ref" href="#fig:phase2">4.2</a>).</p></li>
+</ol>
+
+
+<figure id="fig:phase2">
+<figcaption>Second Prototype Architecture</figcaption>
+</figure>
+
+
+<h2 id="evaluating-the-second-prototype">Evaluating the Second
+Prototype</h2>
+
+
+<p>The second prototype was evaluated on 50 UCF-101 clips at stride 2.
+Given 8 context frames, 32 future frames (8 rollout blocks of 4 frames)
+were predicted autoregressively, using NFE=15 for Wan DiT.</p>
+
+
+<h3 id="autoregressive-rollout-evaluation">Autoregressive Rollout
+Evaluation</h3>
+
+
+<p>We compare SSIM, mean PSNR, first-block PSNR (F1–4), and last-block
+PSNR (F29–32) across the ground-truth baseline, oracle token ceilings,
+and full autoregressive rollouts (Table <a data-reference="tab:p2_eval" data-reference-type="ref" href="#tab:p2_eval">4.3</a>). Here,
+Ceiling configurations bypass the predictor by feeding ground-truth
+V-JEPA 2 tokens directly into the bridge, while Direct Bridge decodes
+<span class="math inline">\(\tilde{z}_y\)</span> through the Wan VAE
+without generative refinement (NFE=0).</p>
+
+
+<div id="tab:p2_eval">
+<table>
+<caption>Second prototype evaluation on 32-frame UCF-101 rollouts
+(stride 2, NFE=15 for DiT).</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Configuration</th>
+<th style="text-align: center;">SSIM <span class="math inline">\(\uparrow\)</span></th>
+<th style="text-align: center;">Mean PSNR (dB) <span class="math inline">\(\uparrow\)</span></th>
+<th style="text-align: center;">First-Block PSNR</th>
+<th style="text-align: center;">Last-Block PSNR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">GT Baseline</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(Real Video)</td>
+<td style="text-align: center;">1.000</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bridge Ceiling</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(No Predictor, No DiT)</td>
+<td style="text-align: center;">0.432</td>
+<td style="text-align: center;">16.83</td>
+<td style="text-align: center;">16.74</td>
+<td style="text-align: center;">16.88</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DiT Ceiling</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(No Predictor)</td>
+<td style="text-align: center;">0.752</td>
+<td style="text-align: center;">22.53</td>
+<td style="text-align: center;">22.39</td>
+<td style="text-align: center;">23.09</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Direct Bridge Rollout</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(No DiT)</td>
+<td style="text-align: center;">0.339</td>
+<td style="text-align: center;">12.49</td>
+<td style="text-align: center;">15.67</td>
+<td style="text-align: center;">10.94</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wan DiT Rollout</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(Epoch 1, Pred+DiT)</td>
+<td style="text-align: center;">0.384</td>
+<td style="text-align: center;">14.33</td>
+<td style="text-align: center;">19.82</td>
+<td style="text-align: center;">10.89</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<h3 id="second-prototype-inferences">Second Prototype Inferences</h3>
+
+
+<p>Three conclusions follow from Table <a data-reference="tab:p2_eval" data-reference-type="ref" href="#tab:p2_eval">4.3</a>:</p>
+
+
+<ol>
+<li><p><strong>Wan DiT restores high-frequency detail and structural
+fidelity:</strong> Adding the Wan DiT renderer on ground-truth tokens
+raises performance from 16.83 dB / 0.432 SSIM (Bridge Ceiling) to 22.53
+dB / 0.752 SSIM (DiT Ceiling), a gain of <span class="math inline">\(+5.70\)</span> dB PSNR and <span class="math inline">\(+0.320\)</span> SSIM.<br/>
+On predicted tokens, Wan DiT improves overall rollout quality from 12.49
+dB / 0.339 SSIM (Direct Bridge Rollout) to 14.33 dB / 0.384 SSIM, and
+reaches 19.82 dB in the first rollout block (Figure <a data-reference="fig:p2_guitar" data-reference-type="ref" href="#fig:p2_guitar">4.3</a>).</p>
+<figure id="fig:p2_guitar">
+<img alt="PlayingGuitar pred comparison strip" class="report-image" loading="lazy" src="assets/PlayingGuitar_pred_comparison_strip.png"/>
+<figcaption>Wan DiT vs Ground Truth vs Direct Bridge
+Decoding</figcaption>
+</figure></li>
+<li><p><strong>The bridge and DiT are stable over long
+horizons:</strong> When supplied with ground-truth tokens, both ceilings
+remain stable across the entire 32-frame horizon (Bridge Ceiling: <span class="math inline">\(16.74 \to 16.88\)</span> dB; DiT Ceiling: <span class="math inline">\(22.39 \to 23.09\)</span> dB). This confirms that
+neither the bridge nor the Wan DiT introduces degradation on its
+own.</p></li>
+<li><p><strong>The predictor is the primary bottleneck:</strong>
+Switching from ground-truth tokens to predicted tokens drops Wan DiT
+performance by 8.20 dB (22.53 dB to 14.33 dB) and cuts SSIM nearly in
+half (0.752 to 0.384).<br/>
+Moreover, Wan DiT Rollout decays sharply by 8.93 dB from the first block
+(19.82 dB) to the last block (10.89 dB), converging to the same 10.94 dB
+floor as Direct Bridge Rollout. This indicates that the predictor loses
+signal as rollout window increases, suggesting poor prediction
+capability (static prediction) and compounding of errors (Figure <a data-reference="fig:p2_degrad" data-reference-type="ref" href="#fig:p2_degrad">4.4</a>).</p>
+<figure id="fig:p2_degrad">
+<img alt="Frame 9" class="report-image" loading="lazy" src="assets/Frame 9.png"/>
+<figcaption>Frame degradation with rollout using predictor</figcaption>
+</figure></li>
+</ol>
+
+
+<h2 id="third-prototype">Third Prototype</h2>
+
+
+<h3 id="modifications-for-third-prototype">Modifications for Third
+Prototype</h3>
+
+
+<ol>
+<li><p><strong>Predictor</strong> Increased embedding dimension from 512
+to 1024 to scale the predictor.</p></li>
+<li><p><strong>Frame Sampling</strong> Under the hypothesis that frames
+at stride 2 were too similar to each other for the model to infer
+motion, we replaced stride 2 sampling with a stride 5 sampling for input
+frames <span class="math inline">\([0,5,..,35]\)</span> to predict 4
+contiguous target frames <span class="math inline">\([40,41,42,43]\)</span>.</p></li>
+<li><p><strong>Preprocessing</strong> Used aspect ratio preserving <span class="math inline">\(256 \times 256\)</span> center crops.</p></li>
+<li><p><strong>Bridge</strong> Under the hypothesis that an MLP bridge
+was not adept at translating from V-JEPA 2 latent space to Wan VAE
+latent space, we replaced the MLP with a 6-Layer ViT.</p></li>
+<li><p><strong>Renderer</strong> We anchored the flow starting point
+directly on the bridge prior, <span class="math inline">\(\tilde{z}_y +
+0.2\epsilon\)</span>, forcing the 15-step Euler ODE to refine <span class="math inline">\(\tilde{z}_y\)</span> into <span class="math inline">\(\hat{z}_y\)</span> (Figure <a data-reference="fig:phase3" data-reference-type="ref" href="#fig:phase3">4.5</a>).</p></li>
+</ol>
+
+
+<figure id="fig:phase3">
+<figcaption>Third Prototype Architecture</figcaption>
+</figure>
+
+
+<h2 id="evaluating-the-third-prototype">Evaluating the Third
+Prototype</h2>
+
+
+<p>The third prototype ablations were evaluated on held-out UCF-101 test
+groups (<span class="math inline">\(n = 40\)</span> clips, NFE=15). 8
+frames with a stride of 1 were predicted autoregressively from a context
+of 8 frames at stride 5.<br/>
+Since we provide no explicit action conditioning, we should evaluate
+only short horizons which can be explained by learned physics. Longer
+horizons have the possibility for multiple futures which an action free
+predictor cannot predict.</p>
+
+
+<h3 id="generated-frames">Generated Frames</h3>
+
+
+<p>We compare the frames generated by the entire pipeline (A6), the
+frames generated by feeding ground truth V-JEPA 2 tokens to the bridge
+and then Wan DiT (A7), and the Wan VAE decoding of the predicted V-JEPA
+2 tokens translated by the bridge with no generative refinement
+(Figure <a data-reference="fig:p3_floor" data-reference-type="ref" href="#fig:p3_floor">4.6</a>).</p>
+
+
+<figure id="fig:p3_floor">
+<img alt="FloorGymnastics v FloorGymnastics g04 c01 ep2 predS1 chart" class="report-image" loading="lazy" src="assets/FloorGymnastics_v_FloorGymnastics_g04_c01_ep2_predS1_chart.png"/>
+<figcaption>Example 1: FloorGymnastics</figcaption>
+</figure>
+
+
+<p><br/>
+We could observe that even though the entire pipeline generates motion,
+the direct bridge decoding looks static. We hypothesized that the motion
+could be solely due to Wan DiT. To test this hypothesis, we ran an
+experiment.</p>
+
+
+<h3 id="ablative-experiment-to-validate-components-determine-cause-of-motion">Ablative
+Experiment to Validate Components &amp; Determine Cause of Motion</h3>
+
+
+<p>We compare motion-masked PSNR, LPIPS <span class="citation" data-cites="lpips"></span>, and optical-flow cosine similarity (FlowCos,
+computed via RAFT <span class="citation" data-cites="raft"></span>)
+across causal conditioning ablations on 40 held-out UCF-101 clips
+(Table <a data-reference="tab:p3_ablation" data-reference-type="ref" href="#tab:p3_ablation">4.4</a>). Here, <code>GT</code> denotes
+feeding ground-truth V-JEPA 2 future tokens into the bridge, while
+<code>Pred</code> denotes feeding predicted tokens. We evaluate six
+arms:</p>
+
+
+<ol>
+<li><p>Full_Model: Wan DiT receives the bridge prior <span class="math inline">\(\tilde{z}_y\)</span>, the 8-frame past VAE context
+<span class="math inline">\(z_x\)</span>, and the V-JEPA 2
+cross-attention projection (<code>cond_proj</code>).</p></li>
+<li><p>StaticCtx: The 8-frame past context <span class="math inline">\(z_x\)</span> is replaced by duplicating the last
+observed frame (<span class="math inline">\(t=35\)</span>), removing all
+motion cues from context history.</p></li>
+<li><p>NoZtilde: <span class="math inline">\(\tilde{z}_y\)</span> is
+replaced by the mean bridge latent computed across 16 un-evaluated
+clips.</p></li>
+<li><p>NoCond: The <code>cond_proj</code> cross-attention embedding is
+replaced by its 16-clip mean.</p></li>
+<li><p>NoPrior: Both NoZtilde and NoCond are applied simultaneously,
+leaving only <span class="math inline">\(z_x\)</span>.</p></li>
+<li><p>CopyLastVAE: Static baseline copying the VAE-encoded last context
+frame (<span class="math inline">\(t=35\)</span>).</p></li>
+</ol>
+
+
+<div id="tab:p3_ablation">
+<table>
+<caption>Experiment: third prototype causal ablations on held-out
+UCF-101, <span class="math inline">\(n=40\)</span> clips,
+Bridge-to-Target Flow <span class="math inline">\(\sigma=0.2\)</span>).</caption>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Arm</td>
+<td colspan="2" style="text-align: center;">mmPSNR (dB) <span class="math inline">\(\uparrow\)</span></td>
+<td colspan="2" style="text-align: center;">LPIPS <span class="math inline">\(\downarrow\)</span></td>
+<td colspan="2" style="text-align: center;">FlowCos <span class="math inline">\(\uparrow\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">GT</td>
+<td style="text-align: center;">Pred</td>
+<td style="text-align: center;">GT</td>
+<td style="text-align: center;">Pred</td>
+<td style="text-align: center;">GT</td>
+<td style="text-align: center;">Pred</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Full_Model</td>
+<td style="text-align: center;"><strong>20.66</strong></td>
+<td style="text-align: center;">17.77</td>
+<td style="text-align: center;"><strong>0.137</strong></td>
+<td style="text-align: center;">0.195</td>
+<td style="text-align: center;"><strong>0.740</strong></td>
+<td style="text-align: center;">0.260</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">StaticCtx (frozen <span class="math inline">\(z_x\)</span>)</td>
+<td style="text-align: center;">20.17</td>
+<td style="text-align: center;">17.69</td>
+<td style="text-align: center;">0.150</td>
+<td style="text-align: center;">0.204</td>
+<td style="text-align: center;">0.617</td>
+<td style="text-align: center;"><span class="math inline">\(-0.029\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NoZtilde (mean <span class="math inline">\(\tilde{z}_y\)</span>)</td>
+<td style="text-align: center;">13.27</td>
+<td style="text-align: center;">13.03</td>
+<td style="text-align: center;">0.440</td>
+<td style="text-align: center;">0.458</td>
+<td style="text-align: center;">0.224</td>
+<td style="text-align: center;">0.223</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NoCond (mean <code>cond_proj</code>)</td>
+<td style="text-align: center;">20.56</td>
+<td style="text-align: center;">17.72</td>
+<td style="text-align: center;">0.139</td>
+<td style="text-align: center;">0.196</td>
+<td style="text-align: center;">0.735</td>
+<td style="text-align: center;">0.256</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NoPrior (context alone)</td>
+<td style="text-align: center;">12.99</td>
+<td style="text-align: center;">13.13</td>
+<td style="text-align: center;">0.470</td>
+<td style="text-align: center;">0.463</td>
+<td style="text-align: center;">0.163</td>
+<td style="text-align: center;">0.171</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CopyLastVAE</td>
+<td style="text-align: center;">17.33</td>
+<td style="text-align: center;">17.33</td>
+<td style="text-align: center;">0.182</td>
+<td style="text-align: center;">0.182</td>
+<td style="text-align: center;">0.024</td>
+<td style="text-align: center;">0.024</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<h3 id="ablation-inferences">Ablation Inferences</h3>
+
+
+<p>Three conclusions follow from the above experiment (Table <a data-reference="tab:p3_ablation" data-reference-type="ref" href="#tab:p3_ablation">4.4</a>):</p>
+
+
+<ol>
+<li><p><strong>Bridge and Renderer are validated:</strong> Full_Model
+(GT) reaches 20.66 dB mmPSNR, 0.137 LPIPS, and 0.740 FlowCos, surpassing
+CopyLastVAE (17.33 dB mmPSNR, 0.024 FlowCos).<br/>
+Even when past motion is removed (StaticCtx), GT tokens still retain
+20.17 dB mmPSNR and 0.617 FlowCos, confirming that Bridge to Target Flow
+extracts motion from <span class="math inline">\(\tilde{z}_y\)</span>
+and not from the past context.</p></li>
+<li><p><strong><span class="math inline">\(\tilde{z}_y\)</span> is the
+primary conditioning channel while <code>cond_proj</code> is
+redundant:</strong> Replacing <span class="math inline">\(\tilde{z}_y\)</span> with its mean (NoZtilde)
+severely degrades both GT (<span class="math inline">\(-7.39\)</span> dB
+mmPSNR, <span class="math inline">\(-0.516\)</span>) and Pred (<span class="math inline">\(-4.74\)</span> dB).<br/>
+By contrast, neutralizing <code>cond_proj</code> (NoCond) causes
+negligible change (<span class="math inline">\(-0.10\)</span> dB mmPSNR,
+<span class="math inline">\(-0.005\)</span> FlowCos on GT), showing that
+cross-attention token projection is unnecessary.</p></li>
+<li><p><strong>Predicted-token motion relies on <span class="math inline">\(z_x\)</span>, not on the <span class="math inline">\(\tilde{z}\)</span>:</strong> Switching from GT to
+predicted tokens drops Full_Model by 2.89 dB mmPSNR and 0.480 FlowCos
+(<span class="math inline">\(0.740 \to 0.260\)</span>).<br/>
+More importantly, freezing past context (StaticCtx) collapses Pred
+FlowCos from <span class="math inline">\(+0.260\)</span> to <span class="math inline">\(-0.029\)</span>, whereas GT FlowCos remains strong
+at <span class="math inline">\(+0.617\)</span>.<br/>
+Meanwhile, removing <span class="math inline">\(\tilde{z}\)</span>
+(NoZtilde) for Pred barely impacts FlowCos (<span class="math inline">\(0.260 \to 0.223\)</span>).<br/>
+Thus, while the renderer partially rescues the predictor using past
+context, it cannot recover the motion missing from predicted
+tokens.</p></li>
+</ol>
+
+
+<p>One hypothesis about why the predictor performs so poorly is to
+challenge the assumption that the frozen V-JEPA 2 encoder produces
+representations in which inter-frame <span class="math inline">\(L_1\)</span> distances primarily reflect physical
+object motion and not noise from other factors.</p>
+
+
+<h3 id="experiment-in-v-jepa-2-token-space">Experiment in V-JEPA 2 Token
+Space</h3>
+
+
+<p>To test how sensitive frozen V-JEPA 2 tokens are to minor visual
+nuisances compared to motion, we measure the mean token-space <span class="math inline">\(L_1\)</span> distance between real frame pairs
+across the 5-frame prediction gap (last ctx <span class="math inline">\(\to\)</span> +5f), and between adjacent frames
+(+5f <span class="math inline">\(\to\)</span> +6f), and compare them
+against single-frame synthetic perturbations applied to the same frame.
+We randomly sample 96 clips from UCF-101.<br/>
+We include both:</p>
+
+
+<ol>
+<li><p><strong>Mild perturbations</strong>: 1-pixel spatial shift
+(shift1px), slight brightness offset (bright3), light additive noise
+(noise2), and standard JPEG compression at quality 85 (jpeg85).</p></li>
+<li><p><strong>Degradations mirroring UCF-101 video artifacts</strong>:
+handheld camera micro-shake (shake_2px_05deg), 5-pixel motion blur
+(motion_blur5), heavy compression (jpeg40), and <span class="math inline">\(0.5\times\)</span> downsample-upsample softness
+(downup_05x).</p></li>
+</ol>
+
+
+<p>The columns ratio 5 and ratio 1 compare perturbation <span class="math inline">\(L1\)</span> distances with 5 frame and 1 frame
+distances.</p>
+
+
+<div id="tab:vjepa_jitter">
+<table>
+<caption>Frozen V-JEPA 2 token-space <span class="math inline">\(L_1\)</span> distances for real inter-frame motion
+versus single-frame perturbations (fp32)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: center;"><span class="math inline">\(L_1\)</span>
+(fp32)</th>
+<th style="text-align: center;">ratio5</th>
+<th style="text-align: center;">ratio1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">real: last ctx <span class="math inline">\(\to\)</span> +5f</td>
+<td style="text-align: center;">1.6708</td>
+<td style="text-align: center;">1.0000</td>
+<td style="text-align: center;">1.3051</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">real: adjacent (+5f <span class="math inline">\(\to\)</span> +6f)</td>
+<td style="text-align: center;">1.2802</td>
+<td style="text-align: center;">0.7662</td>
+<td style="text-align: center;">1.0000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">jitter: shift1px</td>
+<td style="text-align: center;">1.2089</td>
+<td style="text-align: center;">0.7235</td>
+<td style="text-align: center;">0.9443</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jitter: bright3</td>
+<td style="text-align: center;">0.6249</td>
+<td style="text-align: center;">0.3740</td>
+<td style="text-align: center;">0.4881</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">jitter: noise2</td>
+<td style="text-align: center;">1.2522</td>
+<td style="text-align: center;">0.7495</td>
+<td style="text-align: center;">0.9782</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jitter: jpeg85</td>
+<td style="text-align: center;">1.1932</td>
+<td style="text-align: center;">0.7141</td>
+<td style="text-align: center;">0.9320</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">jitter: shake_2px_05deg</td>
+<td style="text-align: center;">1.5596</td>
+<td style="text-align: center;">0.9334</td>
+<td style="text-align: center;">1.2183</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jitter: motion_blur5</td>
+<td style="text-align: center;">1.4867</td>
+<td style="text-align: center;">0.8898</td>
+<td style="text-align: center;">1.1613</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">jitter: jpeg40</td>
+<td style="text-align: center;">1.4499</td>
+<td style="text-align: center;">0.8678</td>
+<td style="text-align: center;">1.1325</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jitter: downup_05x</td>
+<td style="text-align: center;">1.6642</td>
+<td style="text-align: center;">0.9961</td>
+<td style="text-align: center;">1.3000</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<h3 id="v-jepa-2-token-space-experiment-inference">V-JEPA 2 Token Space
+Experiment Inference</h3>
+
+
+<p>Table <a data-reference="tab:vjepa_jitter" data-reference-type="ref" href="#tab:vjepa_jitter">4.5</a> yields the following
+conclusions about the frozen V-JEPA 2 representation space:</p>
+
+
+<ul>
+<li><p><strong>Minor perturbations rival real adjacent-frame
+motion:</strong> Even subtle changes like a 1-pixel shift (shift1px,
+<span class="math inline">\(L_1 = 1.2089\)</span>), light noise (noise2,
+<span class="math inline">\(L_1 = 1.2522\)</span>), or standard JPEG
+compression (jpeg85, <span class="math inline">\(L_1 = 1.1932\)</span>)
+produce 93% to 98% of the token-space <span class="math inline">\(L_1\)</span> change of a real adjacent frame step
+and over 71% of the 5-frame prediction gap.</p></li>
+<li><p><strong>UCF-101 like degradations exceed adjacent motion and
+nearly match the 5-frame gap:</strong> Realistic video artifacts like
+jpeg40 (<span class="math inline">\(1.4499\)</span>), motion_blur5
+(<span class="math inline">\(1.4867\)</span>),<br/>
+shake_2px_05deg (<span class="math inline">\(1.5596\)</span>), and
+downup_05x (<span class="math inline">\(1.6642\)</span>) induce larger
+token <span class="math inline">\(L_1\)</span> distances than real
+adjacent-frame motion (ratio1 <span class="math inline">\(= 1.13\;
+\text{to} \; 1.30\)</span>), with downup_05x reaching 99.6% of the full
+5-frame gap (ratio5 <span class="math inline">\(=
+0.9961\)</span>).</p></li>
+</ul>
+
+
+<p>Because frame-level nuisances (micro-shake, compression, blur, and
+resampling) generate token-space <span class="math inline">\(L_1\)</span> changes comparable to physical
+motion, the <span class="math inline">\(L_1\)</span> supervision signal
+in raw V-JEPA 2 space is dominated by unpredictable per-frame
+jitter.<br/>
+<br/>
+A deterministic <span class="math inline">\(L_1\)</span> predictor
+trained on these targets is therefore incentivised towards a smooth
+average rather than to extrapolate coherent object motion.<br/>
+<br/>
+This begs the question as to why it worked for V-JEPA 2 AC <span class="citation" data-cites="vjepa2"></span> for robot planning. One
+hypothesis is that the DROID dataset <span class="citation" data-cites="droid"></span> used to train V-JEPA 2 AC has less per-frame
+jitter due to noise and most <span class="math inline">\(L1\)</span>
+distance is explained by motion, due to the nature of the dataset.</p>
+
+
+<h1 id="conclusion-future-work">Conclusion &amp; Future Work</h1>
+
+
+<h2 id="conclusion">Conclusion</h2>
+
+
+<p>We established two core findings:</p>
+
+
+<ol>
+<li><p><strong>Bridge and Latent Generator &amp; Renderer are
+validated:</strong> Given ground-truth V-JEPA 2 tokens on held-out
+UCF-101 (<span class="math inline">\(n=40\)</span>), the ViT Bridge
+lifts the reconstruction ceiling from 17.16 dB to 23.51 dB, and
+Bridge-to-Target Flow (<span class="math inline">\(\sigma=0.2\)</span>)
+reaches 20.66 dB mmPSNR, 0.137 LPIPS, and 0.740 FlowCos.<br/>
+Causal ablations (StaticCtx, NoZtilde, NoCond) confirm that the renderer
+extracts motion from <span class="math inline">\(\tilde{z}_y\)</span>
+and that <code>cond_proj</code> is redundant once <span class="math inline">\(\tilde{z}_y\)</span> anchors the flow (given that
+<span class="math inline">\(\tilde{z}\)</span> is informative for
+motion).</p></li>
+<li><p><strong>Action-free frame extrapolation is one remaining
+bottleneck:</strong> Switching to predicted tokens drops FlowCos from
+0.740 to 0.260, and freezing past context (StaticCtx) collapses it to
+<span class="math inline">\(-0.029\)</span>, proving that end-to-end
+motion came from Wan DiT extrapolating <span class="math inline">\(z_x\)</span> rather than the Predictor. Token
+space perturbation tests trace this negative result to per-frame V-JEPA
+2 encoder jitter which creates as much <span class="math inline">\(L1\)</span> distance due to disturbances on the
+same frame as is observed between frames.</p></li>
+</ol>
+
+
+<h2 id="future-work">Future Work</h2>
+
+
+<ul>
+<li><p><strong>Novel-View Synthesis (NVS):</strong> Replace the scalar
+time offset <span class="math inline">\(\Delta t\)</span> with explicit
+relative camera pose <span class="math inline">\(c\)</span> and directly
+reuse our validated Bridge and Renderer.</p></li>
+<li><p><strong>Fixing Predictor for Frame Extrapolation:</strong>
+Explore possibility of other predictor architectures to predict future
+frames in the V-JEPA 2 latent space and to explore other latent space
+and bridge combinations for effective frame prediction as compared to
+diffusion models.</p></li>
+</ul>
+
+</article><div class="footer">Mayank Yadav · B.Tech. CSE · Indraprastha Institute of Information Technology, Delhi</div></main></div>
+<dialog id="lightbox"><img id="lightboxImg" alt=""><button class="close-lightbox" id="closeLightbox">Close</button></dialog>
+<script>
+const toc=document.getElementById('toc');const headings=[...document.querySelectorAll('.report h1,.report h2')];
+headings.forEach((h,i)=>{if(!h.id)h.id='section-'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent.trim();if(h.tagName==='H2')a.className='sub';toc.appendChild(a)});
+const links=[...toc.querySelectorAll('a')];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}}),{rootMargin:'-15% 0px -75% 0px'});headings.forEach(h=>observer.observe(h));
+window.addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('progress').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'});
+const theme=document.getElementById('themeBtn');theme.onclick=()=>{const dark=document.documentElement.getAttribute('data-theme')!=='dark';document.documentElement.setAttribute('data-theme',dark?'dark':'light');localStorage.setItem('btp-theme',dark?'dark':'light')};if(localStorage.getItem('btp-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');
+const dlg=document.getElementById('lightbox'),big=document.getElementById('lightboxImg');document.querySelectorAll('.report img').forEach(img=>img.addEventListener('click',()=>{big.src=img.src;big.alt=img.alt;dlg.showModal()}));document.getElementById('closeLightbox').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script></body></html>
